@@ -24,8 +24,6 @@ No Windows, o SDK confere a versão do CLI chamando `railway --version` sem shel
 $env:_ = Join-Path (npm root -g) '@railway\cli\bin\railway.exe'
 ```
 
-Depois que a `v4.0.0` sair, as imagens do server e do client passam de `v4.0.0-rc5` para `latest`, aqui e no painel.
-
 ## Reset da base
 
 O serviço `reset-db-job` é construído deste repositório pelo `Dockerfile` da raiz (imagem `postgres:18-alpine` com `curl`). A cada execução, o `reset-demo.sh`:
@@ -42,8 +40,6 @@ O cron é `0 6 */3 * *`: 06:00 UTC (03:00 em São Paulo) nos dias 1, 4, 7… de 
 |---|---|
 | `DATABASE_URL` | `postgresql://${{Postgres.PGUSER}}:${{Postgres.PGPASSWORD}}@${{Postgres.PGHOST}}:${{Postgres.PGPORT}}/webbudget` |
 | `SAMPLE_DATA_REF` | opcional: branch ou tag do monorepo; sem ela, a release mais recente |
-
-Enquanto o monorepo não tiver uma release normal publicada, `releases/latest` não existe e o reset falha com `no published release found`: defina `SAMPLE_DATA_REF=main` até lá.
 
 ### Testar localmente
 

@@ -12,7 +12,7 @@ export default defineRailway(() => {
     deploy: { cronSchedule: "0 6 */3 * *", limitOverride: { containers: { cpu: 1, memoryBytes: 1000000000 } }, restartPolicyType: "NEVER" },
   });
   const webbudgetServer = service("webbudget-server", {
-    source: image("ghcr.io/web-budget/server:v4.0.0-rc5"),
+    source: image("ghcr.io/web-budget/server:latest"),
     build: { buildEnvironment: "V3", builder: "RAILPACK" },
     healthcheck: "/actuator/health",
     healthcheckTimeout: 240,
@@ -20,7 +20,7 @@ export default defineRailway(() => {
     deploy: { drainingSeconds: 30, limitOverride: { containers: { cpu: 2, memoryBytes: 4000000000 } }, overlapSeconds: 30, restartPolicyMaxRetries: 3 },
   });
   const webbudgetClient = service("webbudget-client", {
-    source: image("ghcr.io/web-budget/client:v4.0.0-rc5"),
+    source: image("ghcr.io/web-budget/client:latest"),
     build: { buildEnvironment: "V3", builder: "RAILPACK" },
     replicas: { "sfo": 1 },
     deploy: { drainingSeconds: 30, limitOverride: { containers: { cpu: 2, memoryBytes: 1000000000 } }, overlapSeconds: 30, restartPolicyMaxRetries: 3 },
