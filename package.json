@@ -1,0 +1,8 @@
+{
+  "name": "railway-demo",
+  "private": true,
+  "description": "Infraestrutura da demonstração do webBudget no Railway",
+  "devDependencies": {
+    "railway": "^3.20.3"
+  }
+}
