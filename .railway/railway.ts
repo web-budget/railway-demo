@@ -2,7 +2,7 @@ import { defineRailway, github, image, postgres, project, service, volume } from
 
 export default defineRailway(() => {
   const Postgres = postgres("Postgres", { region: "sfo" });
-  Postgres.deploy = { limitOverride: { containers: { cpu: 2, memoryBytes: 2000000000 } }, multiRegionConfig: { sfo: { numReplicas: 1 } }, restartPolicyMaxRetries: 3, sleepApplication: true };
+  Postgres.deploy = { limitOverride: { containers: { cpu: 2, memoryBytes: 2000000000 } }, multiRegionConfig: { sfo: { numReplicas: 1 } }, restartPolicyMaxRetries: 3, sleepApplication: false };
   Postgres.networking = { privateNetworkEndpoint: "postgres" };
   const postgresVolume = volume("postgres-volume", { alerts: { usage: { "100": {}, "80": {}, "95": {} } }, allowOnlineResize: true, region: "sfo", sizeMB: 5000 });
   const resetDbJob = service("reset-db-job", {
