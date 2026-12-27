@@ -9,7 +9,7 @@ export default defineRailway(() => {
     source: github("web-budget/railway-demo", { branch: "main" }),
     build: { buildEnvironment: "V3", builder: "RAILPACK" },
     replicas: { "sfo": 1 },
-    deploy: { cronSchedule: "0 6 */3 * *", limitOverride: { containers: { cpu: 1, memoryBytes: 1000000000 } }, restartPolicyType: "NEVER" },
+    deploy: { cronSchedule: "0 0 * * 0", limitOverride: { containers: { cpu: 1, memoryBytes: 1000000000 } }, restartPolicyType: "NEVER" },
   });
   const webbudgetServer = service("webbudget-server", {
     source: image("ghcr.io/web-budget/server:latest"),

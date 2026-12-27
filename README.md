@@ -34,7 +34,7 @@ O serviço `reset-db-job` é construído deste repositório pelo `Dockerfile` da
 
 Como os scripts vêm da mesma release que a demo roda, o reset acompanha cada release sem rebuild deste serviço. O reset é uma transação só: qualquer falha (download, ref inexistente, schema diferente) termina sem apagar nada.
 
-O cron é `0 6 */3 * *`: 06:00 UTC (03:00 em São Paulo) nos dias 1, 4, 7… de cada mês, ou seja, a cada 3 dias, com um intervalo menor na virada do mês.
+O cron é `0 0 * * 0`: todo domingo às 00:00 UTC (sábado às 21:00 em São Paulo).
 
 | Variável | Valor |
 |---|---|
